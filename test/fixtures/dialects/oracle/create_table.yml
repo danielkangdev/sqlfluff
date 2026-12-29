@@ -3,7 +3,7 @@
 # computed by SQLFluff when running the tests. Please run
 # `python test/generate_parse_fixture_yml.py`  to generate them after adding or
 # altering SQL files.
-_hash: 2e519c7474e6211fd45c8df369db72e01f9706298e4b7cc439d0be20a8e8910f
+_hash: 1c40bf71f65ee7fec8de95fddb4e6b0b842d5da40d66a2d98c192b2528b4f742
 file:
   batch:
   - statement:
@@ -2243,6 +2243,53 @@ file:
         - keyword: TABLESPACE
         - object_reference:
             naked_identifier: data_ts
+  - statement_terminator: ;
+  - statement:
+      create_table_statement:
+      - keyword: CREATE
+      - keyword: TABLE
+      - table_reference:
+        - naked_identifier: s1
+        - dot: .
+        - naked_identifier: t_column_store_compress_row_locking
+      - bracketed:
+        - start_bracket: (
+        - column_definition:
+            naked_identifier: id
+            data_type:
+              data_type_identifier: NUMBER
+              bracketed_arguments:
+                bracketed:
+                  start_bracket: (
+                  numeric_literal: '10'
+                  end_bracket: )
+            column_constraint_segment:
+            - keyword: NOT
+            - keyword: 'NULL'
+        - comma: ','
+        - column_definition:
+            naked_identifier: data
+            data_type:
+              data_type_identifier: VARCHAR2
+              bracketed_arguments:
+                bracketed:
+                  start_bracket: (
+                  numeric_literal: '200'
+                  end_bracket: )
+        - end_bracket: )
+      - oracle_physical_attributes:
+        - keyword: TABLESPACE
+        - object_reference:
+            naked_identifier: data_ts
+        - keyword: COLUMN
+        - keyword: STORE
+        - keyword: COMPRESS
+        - keyword: FOR
+        - keyword: QUERY
+        - keyword: HIGH
+        - keyword: ROW
+        - keyword: LEVEL
+        - keyword: LOCKING
   - statement_terminator: ;
   - statement:
       create_table_statement:

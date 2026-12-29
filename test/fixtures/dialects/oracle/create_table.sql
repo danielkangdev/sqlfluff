@@ -448,6 +448,13 @@ CREATE TABLE s1.t_column_store_compress_no_row_locking (
 COLUMN STORE COMPRESS FOR QUERY HIGH NO ROW LEVEL LOCKING
 TABLESPACE data_ts;
 
+CREATE TABLE s1.t_column_store_compress_row_locking (
+    id NUMBER(10) NOT NULL,
+    data VARCHAR2(200)
+)
+TABLESPACE data_ts
+COLUMN STORE COMPRESS FOR QUERY HIGH ROW LEVEL LOCKING;
+
 -- Monitoring
 CREATE TABLE s1.t_monitoring (
     id NUMBER(10) NOT NULL
