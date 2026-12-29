@@ -3,7 +3,7 @@
 # computed by SQLFluff when running the tests. Please run
 # `python test/generate_parse_fixture_yml.py`  to generate them after adding or
 # altering SQL files.
-_hash: 2440f609e86e19c7533be4d6c0466ed08e022a7bd82a7186a6965d8c045bed61
+_hash: 68975a33056715f514eaf5d7842a3d9d0287b20f8f31446c61658bec7fc186ff
 file:
   batch:
   - statement:
@@ -1349,6 +1349,61 @@ file:
             naked_identifier: p1
         - keyword: MAPPING
         - keyword: TABLE
+        - oracle_physical_attributes:
+            keyword: TABLESPACE
+            object_reference:
+              naked_identifier: users
+  - statement_terminator: ;
+  - statement:
+      alter_table_statement:
+      - keyword: ALTER
+      - keyword: TABLE
+      - table_reference:
+          naked_identifier: report
+      - alter_table_move_clause:
+        - keyword: MOVE
+        - keyword: PARTITION
+        - object_reference:
+            naked_identifier: p1
+        - keyword: INTERNAL
+        - oracle_physical_attributes:
+            keyword: TABLESPACE
+            object_reference:
+              naked_identifier: users
+  - statement_terminator: ;
+  - statement:
+      alter_table_statement:
+      - keyword: ALTER
+      - keyword: TABLE
+      - table_reference:
+          naked_identifier: report
+      - alter_table_move_clause:
+        - keyword: MOVE
+        - keyword: PARTITION
+        - object_reference:
+            naked_identifier: p1
+        - keyword: EXTERNAL
+        - oracle_physical_attributes:
+            keyword: TABLESPACE
+            object_reference:
+              naked_identifier: users
+  - statement_terminator: ;
+  - statement:
+      alter_table_statement:
+      - keyword: ALTER
+      - keyword: TABLE
+      - table_reference:
+          naked_identifier: report
+      - alter_table_move_clause:
+        - keyword: MOVE
+        - keyword: PARTITION
+        - object_reference:
+            naked_identifier: p1
+        - keyword: MAPPING
+        - keyword: TABLE
+        - keyword: INTERNAL
+        - keyword: READ
+        - keyword: ONLY
         - oracle_physical_attributes:
             keyword: TABLESPACE
             object_reference:
